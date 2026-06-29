@@ -1,0 +1,1 @@
+Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'config-server|eureka-server|spring-boot-admin|api-gateway|bff-service|proyectos-service|tareas-service|equipos-service' } | Select-Object ProcessId, CommandLine | Format-List

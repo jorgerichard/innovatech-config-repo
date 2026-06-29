@@ -1,0 +1,30 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        # Prefer a local "native" config repository (CONFIG_GITHUB_FILES) for development.
+        # This makes the Config Server serve the local YAML files in the workspace.
+        native:
+          # Use an absolute path to the workspace CONFIG_GITHUB_FILES so the server
+          # reliably locates local YAML files when started from different working dirs.
+          search-locations: file:///C:/Users/PC/Documents/Codex/2026-06-27/es/work/innovatech/innovatech-config-repo-main/CONFIG_GITHUB_FILES
+        # Keep git as a fallback if needed (comment out if not required).
+        git:
+          uri: https://github.com/jorgerichard/innovatech-config-repo
+          default-label: main
+          clone-on-start: true
+
+# Activate the native profile by default so the server reads local files.
+  profiles:
+    active: native
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

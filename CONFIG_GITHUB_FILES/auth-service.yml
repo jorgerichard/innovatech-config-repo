@@ -1,0 +1,37 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: auth-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3310/auth_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: innovatech
+    password: innovatech
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.MySQLDialect
+    properties:
+      hibernate:
+        format_sql: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+security:
+  jwt:
+    secret: innovatech-auth-service-local-development-secret-key-2026
+    expiration-seconds: 86400
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

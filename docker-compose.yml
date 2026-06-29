@@ -1,0 +1,64 @@
+version: "3.8"
+
+services:
+  mysql-proyectos:
+    image: mysql:8.0
+    container_name: mysql-proyectos
+    restart: always
+    environment:
+      MYSQL_DATABASE: proyecto_db
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: innovatech
+      MYSQL_PASSWORD: innovatech
+    ports:
+      - "3307:3306"
+    volumes:
+      - proyectos_mysql_data:/var/lib/mysql
+
+  mysql-tareas:
+    image: mysql:8.0
+    container_name: mysql-tareas
+    restart: always
+    environment:
+      MYSQL_DATABASE: tarea_db
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: innovatech
+      MYSQL_PASSWORD: innovatech
+    ports:
+      - "3308:3306"
+    volumes:
+      - tareas_mysql_data:/var/lib/mysql
+
+  mysql-equipos:
+    image: mysql:8.0
+    container_name: mysql-equipos
+    restart: always
+    environment:
+      MYSQL_DATABASE: equipo_db
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: innovatech
+      MYSQL_PASSWORD: innovatech
+    ports:
+      - "3309:3306"
+    volumes:
+      - equipos_mysql_data:/var/lib/mysql
+
+  mysql-auth:
+    image: mysql:8.0
+    container_name: mysql-auth
+    restart: always
+    environment:
+      MYSQL_DATABASE: auth_db
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: innovatech
+      MYSQL_PASSWORD: innovatech
+    ports:
+      - "3310:3306"
+    volumes:
+      - auth_mysql_data:/var/lib/mysql
+
+volumes:
+  proyectos_mysql_data:
+  tareas_mysql_data:
+  equipos_mysql_data:
+  auth_mysql_data:

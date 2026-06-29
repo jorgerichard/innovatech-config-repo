@@ -1,0 +1,56 @@
+# dependencias
+node_modules/
+
+# builds
+dist/
+build/
+target/
+.vite/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.vscode-shared/
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# logs/caches
+*.log
+.cache/
+*.tmp
+
+# entornos/VM/herramientas locales
+.android/
+.VirtualBox/
+.cagent/
+.copilot/
+.docker/
+.ghcp-appmod/
+.gradle/
+.jdks/
+.m2/
+.lesshst
+.node_repl_history
+
+# Archivos de usuario (NO subir)
+AppData/
+Desktop/
+Documents/
+Downloads/
+Favorites/
+Contacts/
+Links/
+Music/
+Pictures/
+Videos/
+OneDrive/
+NTUSER.DAT
+NTUSER.DAT*
+NTUSER.DAT{*}
+ntuser.dat.LOG*

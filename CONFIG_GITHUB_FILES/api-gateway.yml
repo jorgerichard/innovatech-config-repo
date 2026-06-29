@@ -1,0 +1,49 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      routes:
+        - id: bff-service
+          uri: lb://bff-service
+          predicates:
+            - Path=/api/bff/**
+
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/**
+
+        - id: proyectos-service
+          uri: lb://proyectos-service
+          predicates:
+            - Path=/api/proyectos/**
+
+        - id: tareas-service
+          uri: lb://tareas-service
+          predicates:
+            - Path=/api/tareas/**
+
+        - id: equipos-service
+          uri: lb://equipos-service
+          predicates:
+            - Path=/api/equipos/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+security:
+  jwt:
+    secret: innovatech-auth-service-local-development-secret-key-2026
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
